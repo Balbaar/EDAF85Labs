@@ -10,7 +10,6 @@ public class ClockMonitor {
     private boolean settingAlarm;
     private int alarmBeepCount;
     private final Lock lock = new ReentrantLock();
-    private volatile boolean timeWasSet;
 
     private int pendingSetTimeHours, pendingSetTimeMinutes, pendingSetTimeSeconds;
     private volatile boolean pendingSetTimeValid;
@@ -124,15 +123,6 @@ public class ClockMonitor {
         try {
             if (alarmBeepCount > 0) alarmBeepCount--;
             if (alarmBeepCount == 0) alarmSounding = false;
-        } finally { lock.unlock(); }
-    }
-
-    public boolean consumeTimeWasSet() {
-        lock.lock();
-        try {
-            boolean wasSet = timeWasSet;
-            timeWasSet = false;
-            return wasSet;
         } finally { lock.unlock(); }
     }
 }

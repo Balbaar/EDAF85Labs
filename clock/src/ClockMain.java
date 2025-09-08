@@ -34,7 +34,11 @@ public class ClockMain {
                     long elapsed = System.currentTimeMillis() - start;
                     long sleepTime = 1000 - elapsed;
                     if (sleepTime > 0) {
-                        try { Thread.sleep(sleepTime); } catch (InterruptedException e) { break; }
+                        try {
+                            Thread.sleep(sleepTime);
+                        } catch (InterruptedException e) {
+                            break;
+                        }
                     }
                 }
             }
